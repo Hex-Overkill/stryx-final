@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Admin - Users</title>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen p-8">
+
+    <h1 class="text-3xl font-bold text-purple-400 mb-6">Users Dashboard</h1>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-gray-800 rounded-lg overflow-hidden">
+            <thead>
+                <tr class="bg-gray-700 text-left">
+                    <th class="py-3 px-4">ID</th>
+                    <th class="py-3 px-4">Username</th>
+                    <th class="py-3 px-4">Email</th>
+                    <th class="py-3 px-4">Profile Picture</th>
+                    <th class="py-3 px-4">Admin?</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr class="border-b border-gray-700 hover:bg-gray-700 transition-colors">
+                    <td class="py-2 px-4">{{ user.id }}</td>
+                    <td class="py-2 px-4">{{ user.username }}</td>
+                    <td class="py-2 px-4">{{ user.email }}</td>
+                    <td class="py-2 px-4">
+                        {% if user.profile_pic %}
+                            <img src="{{ url_for('static', filename='uploads/' ~ user.profile_pic) }}" class="w-12 h-12 rounded-full object-cover">
+                        {% else %}
+                            <span class="text-gray-400">No Pic</span>
+                        {% endif %}
+                    </td>
+                    <td class="py-2 px-4">{{ "Yes" if user.is_admin else "No" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

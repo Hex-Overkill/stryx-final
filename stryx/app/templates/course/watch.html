@@ -1,0 +1,43 @@
+<div class="max-w-4xl mx-auto mt-8">
+  <div class="relative bg-black rounded-xl overflow-hidden shadow-xl group">
+
+    <!-- Thumbnail Overlay -->
+    <div id="overlay"
+         class="absolute inset-0 flex items-center justify-center bg-black/60 cursor-pointer z-10"
+         onclick="playVideo()">
+
+      <button class="bg-purple-700 hover:bg-purple-500 p-6 rounded-full transition transform group-hover:scale-110">
+        ▶
+      </button>
+    </div>
+
+    <!-- YouTube iframe (hidden until play) -->
+    <iframe
+      id="player"
+      class="w-full h-[450px]"
+      src="https://www.youtube.com/embed/{{ lesson.youtube_url | ytid }}?enablejsapi=1&rel=0&modestbranding=1&controls=1"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- Video Info -->
+  <div class="mt-4 bg-gray-800 p-4 rounded-xl">
+    <h2 class="text-xl font-bold text-purple-400">{{ lesson.title }}</h2>
+    <p class="text-sm text-gray-400 mt-1">
+      Course: {{ lesson.course.title }}
+    </p>
+  </div>
+</div>
+
+<script>
+  function playVideo() {
+    const iframe = document.getElementById("player");
+    const overlay = document.getElementById("overlay");
+
+    // Append autoplay safely
+    iframe.src += "&autoplay=1";
+    overlay.style.display = "none";
+  }
+</script>

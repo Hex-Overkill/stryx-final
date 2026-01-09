@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Licenses - {{ course.title }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans p-8">
+
+<h2 class="text-2xl mb-6 text-purple-400 font-bold">Licenses for "{{ course.title }}"</h2>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="mb-4 p-3 rounded {{ 'bg-green-700' if category=='success' else 'bg-red-700' }} text-white">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<!-- Generate new license form -->
+<form method="post" class="mb-6 flex flex-col w-96">
+  <button type="submit" class="bg-purple-700 hover:bg-purple-500 py-2 px-4 rounded font-bold">
+    Generate New License
+  </button>
+</form>
+
+<!-- Existing licenses table -->
+{% if licenses %}
+  <table class="w-full text-left border border-gray-700 rounded">
+    <thead>
+      <tr class="bg-gray-800">
+        <th class="p-2 border-b border-gray-700">License Key</th>
+        <th class="p-2 border-b border-gray-700">Assigned User</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for lic in licenses %}
+      <tr class="hover:bg-gray-700">
+        <td class="p-2 border-b border-gray-700">{{ lic.key }}</td>
+        <td class="p-2 border-b border-gray-700">
+          {% if lic.user %}
+            {{ lic.user.email }}
+          {% else %}
+            Not assigned
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="mt-4 text-gray-400">No licenses generated yet.</p>
+{% endif %}
+
+<a href="{{ url_for('admin_bp.dashboard') }}" class="mt-6 inline-block bg-purple-700 hover:bg-purple-500 py-2 px-4 rounded text-white">
+  Back to Dashboard
+</a>
+
+
+</body>
+</html>

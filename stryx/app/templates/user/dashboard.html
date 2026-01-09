@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>User Dashboard - STRYX</title>
+</head>
+
+<body class="bg-gray-950 text-gray-100 font-sans min-h-screen px-2 sm:px-6 lg:px-12">
+
+<div class="max-w-7xl mx-auto">
+
+  <!-- Header -->
+  <header class="mt-6">
+    <div class="flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
+      
+      <!-- Profile Info -->
+      <div class="flex items-center space-x-4 w-full sm:w-auto">
+        {% if current_user.profile_pic %}
+          <img src="{{ url_for('static', filename='uploads/' ~ current_user.profile_pic) }}"
+               alt="Profile Picture"
+               class="w-16 h-16 rounded-full border-2 border-purple-400">
+        {% else %}
+          <div class="w-16 h-16 rounded-full bg-gray-700 flex items-center justify-center text-gray-400">
+            No Photo
+          </div>
+        {% endif %}
+
+        <div class="text-center sm:text-left">
+          <h1 class="text-xl sm:text-2xl font-bold text-purple-400">Welcome, {{ current_user.username }}</h1>
+          <p class="text-gray-300 text-sm sm:text-base">{{ current_user.email }}</p>
+        </div>
+      </div>
+
+      <!-- Logout Button -->
+      <a href="{{ url_for('auth.logout') }}"
+         class="bg-purple-700 hover:bg-purple-500 text-white py-2 px-4 rounded font-bold w-full sm:w-auto text-center">
+        Logout
+      </a>
+    </div>
+  </header>
+
+  <!-- Courses Section -->
+  <section class="mt-10">
+    <h3 class="text-2xl sm:text-3xl font-semibold mb-6 text-center sm:text-left">Available Courses</h3>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+
+      {% for course in courses %}
+      <div class="group bg-gray-900 rounded-2xl overflow-hidden shadow-lg hover:shadow-purple-700/30 transition flex flex-col">
+
+        <!-- Thumbnail -->
+        <div class="relative">
+          <img src="{{ url_for('static', filename='uploads/' ~ course.thumbnail) }}"
+               alt="{{ course.title }}"
+               class="h-40 sm:h-44 w-full object-cover group-hover:scale-105 transition duration-300" />
+
+          {% if course.id in owned_ids %}
+          <span class="absolute top-3 right-3 bg-purple-600 text-xs sm:text-sm px-2 sm:px-3 py-1 rounded-full font-semibold">
+            OWNED
+          </span>
+          {% elif course.is_paid %}
+          <span class="absolute top-3 right-3 bg-yellow-600 text-xs sm:text-sm px-2 sm:px-3 py-1 rounded-full font-semibold">
+            PAID
+          </span>
+          {% else %}
+          <span class="absolute top-3 right-3 bg-green-600 text-xs sm:text-sm px-2 sm:px-3 py-1 rounded-full font-semibold">
+            FREE
+          </span>
+          {% endif %}
+        </div>
+
+        <!-- Course Content -->
+        <div class="p-3 sm:p-4 flex flex-col flex-1">
+          <h4 class="text-base sm:text-lg font-bold mb-1 line-clamp-2">{{ course.title }}</h4>
+          <p class="text-sm sm:text-sm text-gray-400 mb-3 line-clamp-2 flex-1">
+            {{ course.description }}
+          </p>
+
+          <p class="text-purple-400 font-semibold mb-3 sm:mb-4">{{ course.cost }} Leones</p>
+
+          {% if course.id in owned_ids %}
+          <a href="/course/{{ course.id }}"
+             class="block text-center bg-purple-600 hover:bg-purple-500 transition py-2 rounded-lg font-semibold text-sm sm:text-base mb-2">
+            Continue Learning
+          </a>
+          {% elif course.is_paid %}
+          <a href="{{ url_for('license_bp.activate', course_id=course.id) }}"
+             class="block text-center bg-yellow-600 hover:bg-yellow-500 transition py-2 rounded-lg font-semibold text-sm sm:text-base mb-2">
+            Unlock with License
+          </a>
+          {% else %}
+          <a href="/course/{{ course.id }}"
+             class="block text-center bg-green-600 hover:bg-green-500 transition py-2 rounded-lg font-semibold text-sm sm:text-base mb-2">
+            Start Free Course
+          </a>
+          {% endif %}
+
+          <a href="https://wa.me/23232159245"
+             class="block text-center mt-auto text-sm bg-blue-600 hover:bg-blue-500 transition py-2 rounded-lg">
+            Contact Admin
+          </a>
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing - STRYX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans">
+
+  <!-- Header -->
+  <header class="bg-gray-950 py-6 shadow-md">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6">
+      <h1 class="text-2xl font-bold text-purple-400">STRYX</h1>
+      <nav class="space-x-6">
+       <a href="{{ url_for('auth.login') }}" class="hover:text-purple-400 transition">Home</a>
+    <a href="{{ url_for('auth.pricing') }}" class="hover:text-purple-400 transition">Pricing</a>
+    <a href="{{ url_for('auth.signup') }}" class="hover:text-purple-400 transition">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Pricing Section -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold text-purple-400 mb-12">Choose Your Plan</h2>
+      <div class="grid md:grid-cols-3 gap-10">
+
+        <!-- Free Plan -->
+        <div class="bg-gray-950 p-8 rounded-xl shadow-lg hover:scale-105 transition">
+          <h3 class="text-2xl font-semibold mb-4">Free</h3>
+          <p class="text-gray-300 mb-4">LE 0 / Free Courses</p>
+          <ul class="text-gray-400 mb-6 text-left space-y-2">
+            <li>Access to basic courses</li>
+            <li>Limited features</li>
+          </ul>
+          <a href="{{ url_for('auth.signup') }}" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+            Get Started
+          </a>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="bg-gray-950 p-8 rounded-xl shadow-lg hover:scale-105 transition border-2 border-purple-400">
+          <h3 class="text-2xl font-semibold mb-4">Premium</h3>
+          <p class="text-gray-300 mb-4">LE 100 / LIfetime License</p>
+          <ul class="text-gray-400 mb-6 text-left space-y-2">
+            <li>All Free plan features</li>
+            <li>Full course library</li>
+            <li>Priority support</li>
+            <li>Exclusive content</li>
+          </ul>
+          <a href="{{ url_for('auth.signup') }}" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+            Get Started
+          </a>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="bg-gray-950 p-8 rounded-xl shadow-lg hover:scale-105 transition">
+          <h3 class="text-2xl font-semibold mb-4">Enterprise</h3>
+          <p class="text-gray-300 mb-4">Custom pricing</p>
+          <ul class="text-gray-400 mb-6 text-left space-y-2">
+            <li>Team management</li>
+            <li>Advanced analytics</li>
+            <li>Dedicated support</li>
+          </ul>
+          <a href="{{ url_for('auth.signup') }}" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+            Contact Us
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 py-6 mt-10">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center text-gray-400 text-sm">
+      <p>&copy; 2026 STRYX. All rights reserved.</p>
+      <div class="space-x-4">
+        <a href="#" class="hover:text-purple-400 transition">Privacy</a>
+        <a href="#" class="hover:text-purple-400 transition">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
